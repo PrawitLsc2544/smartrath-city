@@ -41,4 +41,5 @@ POC ระบบ City: (1) ปักหมุดอุปกรณ์บนแ�
 - `incident_reports` = รายงานดิบจากประชาชน (LIFF), `incidents` = เหตุที่ศูนย์บัญชาการยืนยัน; ศูนย์ฯ ผูกรายงานเข้ากับ incident
 - field_staff แก้ assets ได้เฉพาะ status/properties/last_inspected_at (บังคับด้วย trigger เพราะ RLS คุมระดับคอลัมน์ไม่ได้)
 - ค้นหาอุปกรณ์ในรัศมี: `supabase.rpc('assets_within_radius', { lat, lng, radius_m, asset_type_code?, max_results? })`
-- Supabase client: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (server)
+- Supabase client: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (server); `src/proxy.ts` รีเฟรช session ทุก request (Next 16 ใช้ `proxy.ts` แทน `middleware.ts`)
+- เครือข่ายนี้ต่อ Postgres ตรงไม่ได้ (ECONNRESET) → `db push --remote` ใช้ไม่ได้ ให้ใช้ `npx supabase db query --remote -f <file>` (ผ่าน HTTPS) แทน
